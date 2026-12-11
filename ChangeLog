@@ -1,3 +1,196 @@
+=== release 1.28.10 ===
+
+2026-12-10 20:36:20 +0000  Tim-Philipp Müller <tim@centricular.com>
+
+	* gstreamer.doap:
+	* meson.build:
+	  Release 1.28.10
+
+2026-12-04 10:59:26 +0200  Sebastian Dröge <sebastian@centricular.com>
+
+	* gst/gst_private.h:
+	* gst/gstcaps.c:
+	* gst/gststructure.c:
+	* gst/gsttaglist.c:
+	* gst/gstvalue.c:
+	* tests/check/gst/gstvalue.c:
+	  value: Bound the nesting depth when parsing from strings
+	  The value/structure/caps parsers recurse once per nested container
+	  ('{', '<', '[' or nested structures and caps). This can lead to stack
+	  overflow and crashes.
+	  Pass a depth counter through the private parse functions and reject
+	  input nested more than GST_VALUE_PARSE_MAX_DEPTH (32) levels deep.
+	  Fixes https://gitlab.freedesktop.org/gstreamer/gstreamer/-/work_items/5399
+	  Part-of: <https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13438>
+
+2026-12-03 11:01:36 +0900  Jian Li <jian.li@nxp.com>
+
+	* libs/gst/net/gstnetclientclock.c:
+	  netclock: clean up failed thread creation
+	  Release cancellable pollfd and the cancellable reference when
+	  worker-thread creation fails. Normal stop and finalize do not release
+	  these resources when no worker thread exists.
+	  Part-of: <https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13383>
+
+2026-12-02 23:05:53 +0900  Jian Li <jian.li@nxp.com>
+
+	* gst/gsttask.c:
+	  gsttask: lock before checking the shared pool
+	  Hold pool_lock while testing and clearing the shared pool
+	  Part-of: <https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13381>
+
+2026-12-02 23:05:53 +0900  Jian Li <jian.li@nxp.com>
+
+	* gst/gstpad.c:
+	* tests/check/gst/gstpad.c:
+	  gstpad: clean up internal iterator on error
+	  Use the shared cleanup path on iterator errors and release any
+	  candidate pad reference. Add coverage for immediate errors and errors
+	  after one successful result.
+	  Part-of: <https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13353>
+
+2026-12-04 11:44:47 +0900  Qi Hou <qi.hou@nxp.com>
+
+	* gst/gstregistrychunks.c:
+	  gstregistrychunks: Fix integer overflow in array allocations
+	  A crafted registry binary can set count fields (nuriprotocols,
+	  nextensions, n_names/n_paths/n_env_vars) to G_MAXUINT, causing
+	  g_new0(type, n + 1) to wrap to a zero-length allocation. The
+	  subsequent loops write past the buffer, leading to heap corruption.
+	  Fix by adding bounds checks against remaining input size before each
+	  allocation and casting to gsize ((gsize) n + 1) to prevent 32-bit
+	  wraparound. Also replace the unchecked manual uri_type read with
+	  unpack_element() for consistent bounds checking.
+	  Part-of: <https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13327>
+
+2026-11-12 20:35:42 -0300  Amyspark <amy@centricular.com>
+
+	* cmake/FindGStreamer.cmake:
+	  cmake: Add Android shared stdlib to the ignored system libraries
+	  Fixes linking against Rust's aws and elevenlabs once
+	  signalsmith-stretch is enabled by default.
+	  See https://gitlab.freedesktop.org/gstreamer/cerbero/-/jobs/115910234#L572
+	  Part-of: <https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13062>
+
+2026-11-19 18:41:09 +0900  Shigeharu Kamiya <s_kamiya@toa.co.jp>
+
+	* tests/check/libs/basesink.c:
+	  basesink: Test the emergency rendering and throttle-time with ::prepare()
+	  Check that late buffers still get the emergency rendering after a
+	  non-flushing segment, with and without ::prepare(), and that a buffer
+	  in time still waits for the clock with ::prepare() and throttle-time.
+	  Part-of: <https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13147>
+
+2026-11-06 13:07:23 +0900  Shigeharu Kamiya <s_kamiya@toa.co.jp>
+
+	* libs/gst/base/gstbasesink.c:
+	  basesink: Fix late buffers being dropped forever with ::prepare()
+	  Set last_render_time in the late check before ::prepare() too when the
+	  buffer is late and last_render_time is not valid. Otherwise a sink that
+	  implements ::prepare() stops doing the emergency rendering of one
+	  buffer per second once QoS is reset while the stream is behind.
+	  Also document what the render argument of gst_base_sink_is_too_late()
+	  means and its side effect on last_render_time and earliest_in_time.
+	  Part-of: <https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13147>
+
+2026-11-12 15:46:55 +0100  Edward Hervey <edward@centricular.com>
+
+	* libs/gst/base/gsttypefindhelper.c:
+	* tests/check/libs/typefindhelper.c:
+	  typefindhelper: Return success when caps are found after a failed peek
+	  A finder may probe past the end of the stream after suggesting caps. The
+	  helper records the EOS in flow_ret and converts it to an error at the end
+	  of typefinding even when caps were found, so the typefind element discards
+	  the caps and reports a stream error.
+	  flow_ret is only refreshed by an actual pull, so a peek served from the
+	  buffer cache leaves an earlier EOS in place. Only convert EOS to an error
+	  when no caps were found; the factory loop already drops the caps for any
+	  other flow return, and those returns are passed through unchanged.
+	  Part-of: <https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13134>
+
+2026-11-12 12:11:42 +0100  Edward Hervey <edward@centricular.com>
+
+	* libs/gst/base/gsttypefindhelper.c:
+	* tests/check/libs/typefindhelper.c:
+	  typefindhelper: Accept peeks ending at the end of a cached buffer
+	  A peek whose range ends exactly at the end of a cached buffer was treated
+	  as a miss. The helper read the same range again and inserted a duplicate
+	  buffer that could never satisfy the same test, so the list grew with every
+	  peek and the O(n) walk and insert made typefinding quadratic.
+	  Finders that read a whole 4096-byte chunk, such as the data scan context,
+	  land on that boundary on every refill. Add a test that counts the reads.
+	  Part-of: <https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13134>
+
+2026-11-19 11:55:40 +0100  Suchir Kavi <suchir@recall.ai>
+
+	* plugins/elements/gstinputselector.c:
+	  input-selector: Clear pad tags under the pad's object lock on reset
+	  gst_input_selector_reset() unreffed each sink pad's tags while holding
+	  only the element's object lock, but the pad's "tags" property getter
+	  takes only the pad's object lock before reffing the same tag list. A
+	  thread reading the property while the element went from PAUSED to READY,
+	  such as gst_debug_bin_to_dot_data(), which reads every pad property,
+	  could ref a tag list that was being freed and then free it a second
+	  time.
+	  Clear the tags under the pad's object lock, which the tag event handler
+	  already holds when it replaces them.
+	  Part-of: <https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13126>
+
+2026-11-06 13:01:25 +0000  Tim-Philipp Müller <tim@centricular.com>
+
+	* meson.build:
+	  Back to development after 1.28.9
+	  Part-of: <https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13013>
+
+2026-11-13 03:42:22 +0000  Roman Kuzmenko <rkuz@partcad.org>
+
+	* tools/gst-launch.c:
+	  gst-launch: Fix hang when an error is posted before the main loop runs
+	  bus_sync_handler() quits the main loop on GST_MESSAGE_ERROR, from the
+	  thread that posted the error. When that happens while the pipeline is
+	  still being set to PAUSED, before the main thread has reached
+	  g_main_loop_run(), the quit is lost: g_main_loop_run() sets is_running
+	  on entry and then runs until something else quits it, and nothing does.
+	  gst-launch-1.0 prints the error and never exits.
+	  Quit from the async bus watch as well. The main loop dispatches it, so
+	  its quit cannot come before the loop runs. The loop is run only once,
+	  and the sync handler already quits it on every error, so nothing changes
+	  but the case where that quit was lost.
+	  Fixes #5422
+	  Part-of: <https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13076>
+
+2026-11-04 16:25:14 +0200  Sebastian Dröge <sebastian@centricular.com>
+
+	* gst/gstatomicqueue.c:
+	* gst/gstbus.c:
+	* gst/gsttaskpool.c:
+	* libs/gst/base/gstcollectpads.c:
+	* libs/gst/base/gstflowcombiner.c:
+	* plugins/elements/gstmultiqueue.c:
+	  gst: Use glib atomic refcounting for internal refcounts
+	  Use g_atomic_ref_count_inc()/dec() for the refcounts of shared
+	  task data, bus sync handlers, atomic queues, flow combiners,
+	  collect data, and multiqueue SQueues to get GLib's reference count
+	  saturation handling instead of silently wrapping around.
+	  (cherry picked from commit a2e2b16d133373c2473d1045462001a24ef4c492)
+	  Part-of: <https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13016>
+
+2026-11-04 14:39:18 +0200  Sebastian Dröge <sebastian@centricular.com>
+
+	* gst/gstcapsfeatures.c:
+	* gst/gstclock.c:
+	* gst/gstminiobject.c:
+	* gst/gststructure.c:
+	  miniobject: clockid: Use glib atomic refcounting
+	  Use g_atomic_ref_count_inc()/dec() instead of unchecked atomic
+	  increments for GstMiniObject and GstClockID refcounts. This adds
+	  GLib's reference count saturation handling: instead of silently
+	  wrapping around, a saturated refcount is clamped (and reported
+	  when built with check assertions).
+	  Fixes https://gitlab.freedesktop.org/gstreamer/gstreamer/-/work_items/5409
+	  (cherry picked from commit 15612dad9f02747c14a69503595858b0bba1804c)
+	  Part-of: <https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13016>
+
 === release 1.28.9 ===
 
 2026-11-06 12:54:37 +0000  Tim-Philipp Müller <tim@centricular.com>

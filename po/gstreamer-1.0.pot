@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: gstreamer-1.28.9\n"
+"Project-Id-Version: gstreamer-1.28.10\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 12:54+0000\n"
+"POT-Creation-Date: 2026-12-10 20:36+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1066,7 +1066,7 @@ msgstr ""
 msgid "ERROR: from element %s: %s\n"
 msgstr ""
 
-#: gst/gstutils.c:2728 tools/gst-launch.c:359 tools/gst-launch.c:727
+#: gst/gstutils.c:2728 tools/gst-launch.c:359 tools/gst-launch.c:733
 #, c-format
 msgid ""
 "Additional debug info:\n"
@@ -1192,15 +1192,15 @@ msgstr ""
 msgid "Pipeline construction is invalid, please add queues."
 msgstr ""
 
-#: libs/gst/base/gstbasesink.c:3147
+#: libs/gst/base/gstbasesink.c:3155
 msgid "A lot of buffers are being dropped."
 msgstr ""
 
-#: libs/gst/base/gstbasesink.c:3803
+#: libs/gst/base/gstbasesink.c:3812
 msgid "Internal data flow problem."
 msgstr ""
 
-#: libs/gst/base/gstbasesink.c:4645 libs/gst/base/gstbasesrc.c:2820
+#: libs/gst/base/gstbasesink.c:4654 libs/gst/base/gstbasesrc.c:2820
 msgid "Internal data flow error."
 msgstr ""
 
@@ -1518,245 +1518,245 @@ msgstr ""
 msgid "Got message #%u (%s): "
 msgstr ""
 
-#: tools/gst-launch.c:648
+#: tools/gst-launch.c:654
 #, c-format
 msgid "Got EOS from element \"%s\".\n"
 msgstr ""
 
-#: tools/gst-launch.c:652
+#: tools/gst-launch.c:658
 msgid "EOS received - stopping pipeline...\n"
-msgstr ""
-
-#: tools/gst-launch.c:661
-#, c-format
-msgid "FOUND TAG      : found by element \"%s\".\n"
-msgstr ""
-
-#: tools/gst-launch.c:664
-#, c-format
-msgid "FOUND TAG      : found by pad \"%s:%s\".\n"
 msgstr ""
 
 #: tools/gst-launch.c:667
 #, c-format
-msgid "FOUND TAG      : found by object \"%s\".\n"
+msgid "FOUND TAG      : found by element \"%s\".\n"
 msgstr ""
 
 #: tools/gst-launch.c:670
+#, c-format
+msgid "FOUND TAG      : found by pad \"%s:%s\".\n"
+msgstr ""
+
+#: tools/gst-launch.c:673
+#, c-format
+msgid "FOUND TAG      : found by object \"%s\".\n"
+msgstr ""
+
+#: tools/gst-launch.c:676
 msgid "FOUND TAG\n"
 msgstr ""
 
-#: tools/gst-launch.c:685
+#: tools/gst-launch.c:691
 #, c-format
 msgid "FOUND TOC      : found by element \"%s\".\n"
 msgstr ""
 
-#: tools/gst-launch.c:688
+#: tools/gst-launch.c:694
 #, c-format
 msgid "FOUND TOC      : found by object \"%s\".\n"
 msgstr ""
 
-#: tools/gst-launch.c:691
+#: tools/gst-launch.c:697
 msgid "FOUND TOC\n"
 msgstr ""
 
-#: tools/gst-launch.c:708
+#: tools/gst-launch.c:714
 #, c-format
 msgid ""
 "INFO:\n"
 "%s\n"
 msgstr ""
 
-#: tools/gst-launch.c:725
+#: tools/gst-launch.c:731
 #, c-format
 msgid "WARNING: from element %s: %s\n"
 msgstr ""
 
-#: tools/gst-launch.c:746
+#: tools/gst-launch.c:752
 msgid "Pipeline is PREROLLED ...\n"
 msgstr ""
 
-#: tools/gst-launch.c:750
+#: tools/gst-launch.c:756
 msgid "Prerolled, waiting for buffering to finish...\n"
 msgstr ""
 
-#: tools/gst-launch.c:754
+#: tools/gst-launch.c:760
 msgid "Prerolled, waiting for progress to finish...\n"
 msgstr ""
 
-#: tools/gst-launch.c:767
+#: tools/gst-launch.c:773
 msgid "buffering..."
 msgstr ""
 
-#: tools/gst-launch.c:784
+#: tools/gst-launch.c:790
 msgid "Done buffering, setting pipeline to PLAYING ...\n"
 msgstr ""
 
 #. we were not buffering but PLAYING, PAUSE  the pipeline.
-#: tools/gst-launch.c:791
+#: tools/gst-launch.c:797
 msgid "Buffering, setting pipeline to PAUSED ...\n"
 msgstr ""
 
-#: tools/gst-launch.c:800
+#: tools/gst-launch.c:806
 msgid "Redistribute latency...\n"
 msgstr ""
 
-#: tools/gst-launch.c:811
+#: tools/gst-launch.c:817
 #, c-format
 msgid "Setting state to %s as requested by %s...\n"
 msgstr ""
 
 #. this application message is posted when we caught an interrupt and
 #. * we need to stop the pipeline.
-#: tools/gst-launch.c:827
+#: tools/gst-launch.c:833
 msgid "Interrupt: Stopping pipeline ...\n"
 msgstr ""
 
-#: tools/gst-launch.c:833
+#: tools/gst-launch.c:839
 msgid "Interrupt while waiting for EOS - stopping pipeline...\n"
 msgstr ""
 
-#: tools/gst-launch.c:838
+#: tools/gst-launch.c:844
 msgid "EOS on shutdown enabled -- Forcing EOS on the pipeline\n"
 msgstr ""
 
-#: tools/gst-launch.c:841
+#: tools/gst-launch.c:847
 msgid "Waiting for EOS...\n"
 msgstr ""
 
-#: tools/gst-launch.c:871
+#: tools/gst-launch.c:877
 #, c-format
 msgid "Progress: (%s) %s\n"
 msgstr ""
 
-#: tools/gst-launch.c:885
+#: tools/gst-launch.c:891
 #, c-format
 msgid "Missing element: %s\n"
 msgstr ""
 
-#: tools/gst-launch.c:899
+#: tools/gst-launch.c:905
 #, c-format
 msgid "Got context from element '%s': %s=%s\n"
 msgstr ""
 
-#: tools/gst-launch.c:1003
+#: tools/gst-launch.c:1009
 msgid "ERROR: pipeline doesn't want to preroll.\n"
 msgstr ""
 
-#: tools/gst-launch.c:1005
+#: tools/gst-launch.c:1011
 msgid "An error happened while waiting for EOS\n"
 msgstr ""
 
-#: tools/gst-launch.c:1074
+#: tools/gst-launch.c:1080
 #, c-format
 msgid "Use Windows high-resolution clock, precision: %u ms\n"
 msgstr ""
 
-#: tools/gst-launch.c:1104
+#: tools/gst-launch.c:1110
 msgid "Output tags (also known as metadata)"
 msgstr ""
 
-#: tools/gst-launch.c:1106
+#: tools/gst-launch.c:1112
 msgid "Output TOC (chapters and editions)"
 msgstr ""
 
-#: tools/gst-launch.c:1108
+#: tools/gst-launch.c:1114
 msgid "Output status information and property notifications"
 msgstr ""
 
-#: tools/gst-launch.c:1110
+#: tools/gst-launch.c:1116
 msgid "Do not print any progress information"
 msgstr ""
 
-#: tools/gst-launch.c:1112
+#: tools/gst-launch.c:1118
 msgid "Output messages"
 msgstr ""
 
-#: tools/gst-launch.c:1114
+#: tools/gst-launch.c:1120
 msgid ""
 "Do not output status information for the specified property if verbose "
 "output is enabled (can be used multiple times)"
 msgstr ""
 
-#: tools/gst-launch.c:1116
+#: tools/gst-launch.c:1122
 msgid "PROPERTY-NAME"
 msgstr ""
 
-#: tools/gst-launch.c:1118
+#: tools/gst-launch.c:1124
 msgid "Set the name of the program"
 msgstr ""
 
-#: tools/gst-launch.c:1119
+#: tools/gst-launch.c:1125
 msgid "PROGRAM-NAME"
 msgstr ""
 
-#: tools/gst-launch.c:1121
+#: tools/gst-launch.c:1127
 msgid "Do not install a fault handler"
 msgstr ""
 
-#: tools/gst-launch.c:1123
+#: tools/gst-launch.c:1129
 msgid "Force EOS on sources before shutting the pipeline down"
 msgstr ""
 
-#: tools/gst-launch.c:1126
+#: tools/gst-launch.c:1132
 msgid "Gather and print index statistics"
 msgstr ""
 
-#: tools/gst-launch.c:1130
+#: tools/gst-launch.c:1136
 msgid ""
 "Do not print current position of pipeline. If this option is unspecified, "
 "the position will be printed when stdout is a TTY. To enable printing "
 "position when stdout is not a TTY, use \"force-position\" option"
 msgstr ""
 
-#: tools/gst-launch.c:1136
+#: tools/gst-launch.c:1142
 msgid ""
 "Allow printing current position of pipeline even if stdout is not a TTY. "
 "This option has no effect if the \"no-position\" option is specified"
 msgstr ""
 
-#: tools/gst-launch.c:1224
+#: tools/gst-launch.c:1230
 #, c-format
 msgid "ERROR: pipeline could not be constructed: %s.\n"
 msgstr ""
 
-#: tools/gst-launch.c:1228
+#: tools/gst-launch.c:1234
 msgid "ERROR: pipeline could not be constructed.\n"
 msgstr ""
 
-#: tools/gst-launch.c:1232
+#: tools/gst-launch.c:1238
 #, c-format
 msgid "WARNING: erroneous pipeline: %s\n"
 msgstr ""
 
-#: tools/gst-launch.c:1248
+#: tools/gst-launch.c:1254
 msgid "ERROR: the 'pipeline' element wasn't found.\n"
 msgstr ""
 
-#: tools/gst-launch.c:1297
+#: tools/gst-launch.c:1303
 msgid "Setting pipeline to PAUSED ...\n"
 msgstr ""
 
-#: tools/gst-launch.c:1302
+#: tools/gst-launch.c:1308
 msgid "Failed to set pipeline to PAUSED.\n"
 msgstr ""
 
-#: tools/gst-launch.c:1306
+#: tools/gst-launch.c:1312
 msgid "Pipeline is live and does not need PREROLL ...\n"
 msgstr ""
 
-#: tools/gst-launch.c:1310
+#: tools/gst-launch.c:1316
 msgid "Pipeline is PREROLLING ...\n"
 msgstr ""
 
-#: tools/gst-launch.c:1354
+#: tools/gst-launch.c:1360
 msgid "Execution ended after %"
 msgstr ""
 
-#: tools/gst-launch.c:1371
+#: tools/gst-launch.c:1377
 msgid "Setting pipeline to NULL ...\n"
 msgstr ""
 
-#: tools/gst-launch.c:1388
+#: tools/gst-launch.c:1394
 msgid "Freeing pipeline ...\n"
 msgstr ""
